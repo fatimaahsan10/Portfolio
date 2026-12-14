@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, FileText } from "lucide-react";
 import { content } from "@/data/content";
 export function Navigation() {
   const [open, setOpen] = useState(false);
@@ -63,6 +63,18 @@ export function Navigation() {
           ))}
         </nav>
         <div className="nav-actions">
+          {content.cvUrl && (
+            <a
+              href={content.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="header-cv"
+            >
+              <FileText size={16} aria-hidden="true" />
+              Download CV
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
           <button
             onClick={toggle}
             className="icon-button"

@@ -6,7 +6,7 @@ export const personSchema = {
   url: c.siteUrl,
   jobTitle: "Biomedical Engineer",
   email: c.contact.email,
-  telephone: c.contact.phone,
+  ...(c.contact.phone ? { telephone: c.contact.phone } : {}),
   sameAs: [c.contact.linkedin, c.contact.github],
   alumniOf: { "@type": "CollegeOrUniversity", name: c.education.institution },
   knowsAbout: c.focus,

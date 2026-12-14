@@ -1,12 +1,10 @@
 import Image from "next/image";
 import {
-  ArrowDown,
-  ArrowRight,
+  ArrowUpRight,
+  GraduationCap,
   Mail,
   Github,
   Linkedin,
-  GraduationCap,
-  ArrowUpRight,
   Award,
   BookOpen,
 } from "lucide-react";
@@ -22,70 +20,72 @@ import { ProjectCard } from "./project-card";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { OrganizationLogo } from "@/components/ui/organization-logo";
 export function Hero() {
+  const [builtBefore, builtLink, builtAfter] = c.ui.heroBuilt;
+  const [writeBefore, writeLink, writeAfter] = c.ui.heroWriting;
   return (
-    <section
-      className={`hero ${c.headshot ? "with-headshot" : ""}`}
-      aria-labelledby="hero-name"
-    >
-      <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow">
-          <span className="status-dot" />
-          {c.ui.heroEyebrow}
-        </p>
-        <h1 id="hero-name">
-          {c.name.split(" ")[0]}{" "}
-          <span>{c.name.split(" ").slice(1).join(" ")}.</span>
-        </h1>
-        <p className="hero-headline">{c.headline}</p>
-        <div className="hero-buttons">
-          <Button href="#projects">
-            {c.ui.viewProjects} <ArrowDown size={17} />
-          </Button>
-          <Button href="#contact" secondary>
-            {c.ui.getInTouch} <ArrowUpRight size={17} />
-          </Button>
-          {c.cvUrl && (
-            <ExternalLink href={c.cvUrl}>{c.ui.downloadCv}</ExternalLink>
+    <section className="hero hero-simple" aria-labelledby="hero-name">
+      <h1 id="hero-name">{c.heroTitle}</h1>
+      <div className="hero-side">
+        {c.headshot && (
+          <Image
+            className="headshot"
+            src={c.headshot}
+            alt={c.headshotAlt}
+            width={360}
+            height={440}
+            priority
+          />
+        )}
+        <div className="hero-connect">
+          <span>{c.ui.heroConnect}</span>
+          <div className="hero-connect-icons">
+            <a
+              href={`mailto:${c.contact.email}`}
+              aria-label="Email me"
+              title="Email me"
+            >
+              <Mail size={19} />
+            </a>
+            <a
+              href={c.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn (opens in a new tab)"
+              title="LinkedIn"
+            >
+              <Linkedin size={19} />
+            </a>
+            <a
+              href={c.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub (opens in a new tab)"
+              title="GitHub"
+            >
+              <Github size={19} />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className="hero-intro-block">
+        {c.heroIntro.map((p) => (
+          <p className="hero-intro" key={p}>
+            {p}
+          </p>
+        ))}
+        <p className="hero-intro">
+          {builtBefore} <a href="#projects">{builtLink}</a>
+          {builtAfter}{" "}
+          {c.contact.medium && (
+            <>
+              {writeBefore}{" "}
+              <a href={c.contact.medium} target="_blank" rel="noopener noreferrer">
+                {writeLink}
+              </a>
+              {writeAfter}
+            </>
           )}
-        </div>
-        <div className="socials">
-          <a href={`mailto:${c.contact.email}`} aria-label="Email Fatima">
-            <Mail size={19} />
-          </a>
-          <ExternalLink href={c.contact.linkedin}>
-            <Linkedin size={18} />
-            <span className="sr-only">LinkedIn</span>
-          </ExternalLink>
-          <ExternalLink href={c.contact.github}>
-            <Github size={19} />
-            <span className="sr-only">GitHub</span>
-          </ExternalLink>
-          <span className="social-line" />
-          <span>{c.ui.heroTagline}</span>
-        </div>
-      </div>
-      {c.headshot && (
-        <Image
-          className="headshot"
-          src={c.headshot}
-          alt={c.headshotAlt}
-          width={360}
-          height={440}
-          priority
-        />
-      )}
-      <div className="current-role">
-        <span className="status-dot" />
-        <p>{c.status}</p>
-        <a href="#experience" aria-label="Explore research experience">
-          <ArrowRight size={20} />
-        </a>
-      </div>
-      <div className="hero-bottom">
-        <span>{c.ui.heroFootnote}</span>
-        <a href="#about">
-          {c.ui.scroll} <ArrowDown size={13} />
-        </a>
+        </p>
       </div>
     </section>
   );
@@ -301,9 +301,11 @@ export function Contact() {
         <div className="footer-links">
           <ExternalLink href={c.contact.linkedin}>LinkedIn</ExternalLink>
           <ExternalLink href={c.contact.github}>GitHub</ExternalLink>
-          <a href={`tel:${c.contact.phone.replaceAll(" ", "")}`}>
-            {c.contact.phone}
-          </a>
+          {c.contact.phone && (
+            <a href={`tel:${c.contact.phone.replaceAll(" ", "")}`}>
+              {c.contact.phone}
+            </a>
+          )}
         </div>
         <div className="footer-bottom">
           <span>

@@ -53,18 +53,27 @@ export const content = {
   name: "Fatima Ahsan",
   initials: "FA",
   headline: "Biomedical Engineer building healthcare solutions with AI.",
+  // First screen: one plain line, then two short sentences.
+  heroTitle: "I’m Fatima. I build healthcare solutions using AI.",
+  heroIntro: [
+    "I’m a biomedical engineer from UET Lahore, working on the computational side of medicine.",
+    "Most recently, I was a Mitacs Globalink Research Intern at the University of New Brunswick, Canada.",
+  ],
   status:
     "Mitacs Globalink Research Internship · IBME, University of New Brunswick · Jun – Sep 2026",
   contact: {
     email: "fatimaahsan1210@gmail.com",
-    phone: "+92 328 9401716",
+    // Kept off the website for privacy (it is still in the CV PDF).
+    phone: null as string | null,
+    // Add your Medium profile link here, e.g. "https://medium.com/@yourname".
+    medium: null as string | null,
     linkedin: "https://linkedin.com/in/fatima-ahsan10",
     github: "https://github.com/fatimaahsan10",
   },
   // OPTIONAL: add a local path such as /headshot.jpg, /cv.pdf, or /fyp-photo.jpg.
-  headshot: null as string | null,
+  headshot: "/headshot.jpg" as string | null,
   headshotAlt: "Fatima Ahsan",
-  cvUrl: null as string | null,
+  cvUrl: "/Fatima_Ahsan_CV.pdf" as string | null,
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ??
     "https://fatimaahsan.vercel.app",
@@ -480,6 +489,9 @@ export const content = {
   },
   ui: {
     heroEyebrow: "BIOMEDICAL ENGINEERING × ARTIFICIAL INTELLIGENCE",
+    heroBuilt: ["Everything I’ve built is under", "Projects", "."],
+    heroWriting: ["I’ve also started writing about what I learn on", "Medium", "."],
+    heroConnect: "Connect with me",
     viewProjects: "View Projects",
     getInTouch: "Get in Touch",
     downloadCv: "Download CV",
