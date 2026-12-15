@@ -12,13 +12,12 @@ export function Research() {
   return (
     <section id="research" className="section">
       <SectionHeading
-        number="03"
-        eyebrow={content.ui.researchEyebrow}
         title={content.labels.research}
-        description={content.ui.researchDescription}
       />
       <div className="research-grid">
-        {content.research.map((item) => (
+        {content.research
+          .filter((item) => !item.isPlaceholder)
+          .map((item) => (
           <Card
             key={item.title}
             className={`research-card ${item.isPlaceholder ? "research-placeholder" : ""}`}
@@ -64,6 +63,40 @@ export function Research() {
           </Card>
         ))}
       </div>
+    </section>
+  );
+}
+
+export function Publications() {
+  return (
+    <section id="publications" className="section">
+      <SectionHeading title={content.labels.publications} />
+      <ol className="publication-list">
+        {content.publications.map((p) => (
+          <li className="publication" key={p.title}>
+            <div className="publication-meta">
+              <span>{p.year}</span>
+              <span className="publication-status">{p.status}</span>
+            </div>
+            <div className="publication-body">
+              <h3>{p.title}</h3>
+              <p className="publication-authors">
+                {p.authors.map((name, i) => (
+                  <span key={name}>
+                    {name === p.highlight ? <strong>{name}</strong> : name}
+                    {i < p.authors.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+              </p>
+              {p.paperUrl && (
+                <ExternalLink href={p.paperUrl}>
+                  {content.ui.readPaper}
+                </ExternalLink>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

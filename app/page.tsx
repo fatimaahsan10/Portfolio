@@ -1,17 +1,14 @@
 import { Navigation } from "@/components/navigation";
 import {
   Hero,
-  About,
   Projects,
   Experience,
-  Achievements,
-  Certificates,
+  Recognition,
   Skills,
-  Teaching,
   Contact,
 } from "@/components/sections/portfolio";
 import { personSchema } from "@/lib/seo";
-import { Research } from "@/components/sections/research";
+import { Publications, Research } from "@/components/sections/research";
 import { MotionEnhancements } from "@/components/motion-enhancements";
 export default function Home() {
   return (
@@ -20,14 +17,12 @@ export default function Home() {
       <Navigation />
       <main id="main-content" className="container">
         <Hero />
-        <About />
         <Projects />
+        <Publications />
         <Research />
         <Experience />
-        <Achievements />
-        <Certificates />
+        <Recognition />
         <Skills />
-        <Teaching />
       </main>
       <Contact />
       <script

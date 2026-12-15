@@ -41,6 +41,8 @@ type Entry = {
   dates: string;
   bullets: string[];
   href?: string;
+  linkLabel?: string;
+  verifyHref?: string;
   logo?: OrganizationLogoData;
 };
 type Recognition = {
@@ -83,11 +85,11 @@ export const content = {
       "Biomedical Engineer working across machine learning, medical diagnostics, and adaptive neurorehabilitation. Explore Fatima Ahsan’s research, projects, and experience.",
   },
   nav: [
-    { id: "about", label: "About" },
     { id: "projects", label: "Projects" },
+    { id: "publications", label: "Publications" },
     { id: "research", label: "Research" },
     { id: "experience", label: "Experience" },
-    { id: "achievements", label: "Achievements" },
+    { id: "recognition", label: "Recognition" },
     { id: "skills", label: "Skills" },
     { id: "contact", label: "Contact" },
   ],
@@ -124,7 +126,7 @@ export const content = {
           { title: "Gene expression", detail: "Blood transcriptomic data" },
           {
             title: "Select biomarkers",
-            detail: "10 genes · LASSO + pathway validation",
+            detail: "162 shared DEGs → 20-gene panel · GO, KEGG, PPI",
           },
           {
             title: "Compare models",
@@ -139,8 +141,8 @@ export const content = {
       },
       subtitle: "Final Year Project",
       summary:
-        "End-to-end pipeline predicting Major Depressive Disorder from blood gene expression data. Differential expression analysis narrowed to a 10-gene panel via LASSO, validated through STRING and KEGG/GO pathway analysis, benchmarked across 6 classifiers (best: Logistic Regression, 78.6% accuracy, ROC-AUC 0.77), and deployed on biosensor data from 30 human subjects.",
-      result: "78.6% accuracy · 10-gene panel",
+        "Finding blood-based markers of major depressive disorder from public gene expression data. Differential expression and network analysis narrowed the data to a 20-gene candidate panel; six classifiers were compared (best: Logistic Regression, 78.6% accuracy), and the pipeline was tested on biosensor data from 30 subjects.",
+      result: "20-gene candidate panel",
       tags: ["ML", "Bioinformatics", "Diagnostics"],
       href: "https://github.com/fatimaahsan10/Major-Depressive-Disorder-Marker-Prediction-",
       featured: true,
@@ -178,28 +180,21 @@ export const content = {
       visual: "scan",
     },
     {
-      title: "Brain Tumor Detection",
+      title: "ReadEase",
       workflow: {
-        image: {
-          src: "/workflows/brain-workflow.jpg",
-          originalSrc: "/workflows/brain-workflow.png",
-          width: 1942,
-          height: 809,
-        },
         steps: [
-          { title: "MRI image", detail: "Upload a brain scan" },
-          { title: "Prepare image", detail: "Resize to 150 × 150 · normalize" },
-          { title: "CNN inference", detail: "Tumor / no-tumor prediction" },
-          { title: "Share results", detail: "Confidence · PDF report · audio" },
+          { title: "Paste text", detail: "Any passage to read" },
+          { title: "Restyle", detail: "Dyslexia-friendly font and spacing" },
+          { title: "Listen", detail: "gTTS · text to speech" },
         ],
         sources: ["app.py"],
       },
       summary:
-        "Custom CNN classifier (10.6M parameters) trained on 3,000 MRI brain scans, balanced across tumor and no-tumor classes. 98.2% validation accuracy after 5 epochs, built to support faster radiological triage.",
-      result: "98.2% validation accuracy",
-      tags: ["Deep Learning", "Medical Imaging"],
-      href: "https://github.com/fatimaahsan10/BTD",
-      visual: "brain",
+        "Streamlit reading app for people with dyslexia. It shows pasted text in a dyslexia-friendly layout, with a dedicated font, larger letter and line spacing, and can read it aloud.",
+      result: "Easier reading for dyslexia",
+      tags: ["Accessibility", "Streamlit"],
+      href: "https://github.com/fatimaahsan10/ReadEase",
+      visual: "audio",
     },
     {
       title: "Low Vision Audio Reader",
@@ -252,6 +247,30 @@ export const content = {
       href: "https://github.com/fatimaahsan10/Color-Blind-Friendly-Image-Converter",
       visual: "color",
     },
+    {
+      title: "Brain Tumor Detection",
+      workflow: {
+        image: {
+          src: "/workflows/brain-workflow.jpg",
+          originalSrc: "/workflows/brain-workflow.png",
+          width: 1942,
+          height: 809,
+        },
+        steps: [
+          { title: "MRI image", detail: "Upload a brain scan" },
+          { title: "Prepare image", detail: "Resize to 150 × 150 · normalize" },
+          { title: "CNN inference", detail: "Tumor / no-tumor prediction" },
+          { title: "Share results", detail: "Confidence · PDF report · audio" },
+        ],
+        sources: ["app.py"],
+      },
+      summary:
+        "Custom CNN classifier (10.6M parameters) trained on 3,000 MRI brain scans, balanced across tumor and no-tumor classes. 98.2% validation accuracy after 5 epochs, built to support faster radiological triage.",
+      result: "98.2% validation accuracy",
+      tags: ["Deep Learning", "Medical Imaging"],
+      href: "https://github.com/fatimaahsan10/BTD",
+      visual: "brain",
+    },
   ] satisfies Project[],
   research: [
     {
@@ -289,22 +308,19 @@ export const content = {
       venue: null,
       year: null,
     },
-    {
-      // PLACEHOLDER: replace this entry or duplicate it to add papers/projects.
-      // Set isPlaceholder to false after supplying real content.
-      title: "Research paper or project",
-      kind: "Research paper",
-      summary:
-        "A space for a future research paper or project. Details and links will appear here when added.",
-      tags: [],
-      authors: null,
-      venue: null,
-      year: null,
-      paperUrl: null,
-      codeUrl: null,
-      isPlaceholder: true,
-    },
   ] as ResearchItem[],
+  // Publications: authors listed in the paper's order; "highlight" is shown in bold.
+  publications: [
+    {
+      title:
+        "Bioinformatics Identification of Candidate Blood Biomarkers for Major Depressive Disorder",
+      authors: ["Hadia Sohail", "Fatima Ahsan", "Anisa Faheem", "Aiman Rasheed"],
+      highlight: "Fatima Ahsan",
+      year: "2027",
+      status: "In review",
+      paperUrl: "/papers/ICIT2027_MDD_Blood_Biomarkers.pdf",
+    },
+  ],
   experience: [
     {
       title: "Mitacs Globalink Research Intern",
@@ -326,8 +342,8 @@ export const content = {
       href: "https://drive.google.com/file/d/15u8I49g3ngUvGcT8CfDABCoM8lTP2LKx/view?usp=sharing",
     },
     {
-      title: "Biomedical Equipment Resource Centre (BERC)",
-      organization: "BERC",
+      title: "Summer Intern",
+      organization: "Biomedical Equipment Resource Centre (BERC)",
       dates: "Jul 2025 – Aug 2025",
       logo: {
         src: "/logos/berc.png",
@@ -342,6 +358,27 @@ export const content = {
         "Collaborated with Complaint Management Engineers on biomedical equipment issues.",
         "Used Excel for data logging, report generation, and complaint tracking.",
       ],
+    },
+    {
+      title: "Section Leader, Code in Place",
+      organization: "Stanford University",
+      dates: "2025",
+      logo: {
+        src: "/logos/stanford.png",
+        alt: "Stanford University logo",
+        width: 513,
+        height: 237,
+        sourceUrl:
+          "https://identity.stanford.edu/wp-content/uploads/sites/3/2020/07/stanford-university-stacked.png",
+      },
+      bullets: [
+        "Selected from nearly 2,000 applicants worldwide, joining a teaching team spanning 87 countries for a class of roughly 16,000 students.",
+        "Mentored international students across Sri Lanka, India, Pakistan, Ghana, Argentina, Egypt, and Serbia.",
+        "Guided students through programming concepts and facilitated discussions and feedback on exercises.",
+      ],
+      href: "https://drive.google.com/file/d/1y1r0qEUWAquqOUJXz8niTMh7VaOQcXn7/view?usp=sharing",
+      linkLabel: "Watch demo",
+      verifyHref: "https://digitalcredential.stanford.edu/check/3896840066A2E62B466B1EE4D0E4745694490A304B062572E2F50C6293A31001K0xDcGFjTkRYSFhNTDhFYWY0SXRJZUdPV29lYWxRdEY4cGF1S29YUTJaK3NwZGhw",
     },
     {
       title: "Biomedical Intern",
@@ -395,11 +432,6 @@ export const content = {
       href: "https://quiz.ideagist.com/ideagist-certificate?cert_hash=f0298f6593aab358",
     },
     {
-      title: "Stanford Code in Place",
-      detail: "Digital credential · Section Leader · 2025",
-      href: "https://digitalcredential.stanford.edu/check/3896840066A2E62B466B1EE4D0E4745694490A304B062572E2F50C6293A31001K0xDcGFjTkRYSFhNTDhFYWY0SXRJZUdPV29lYWxRdEY4cGF1S29YUTJaK3NwZGhw",
-    },
-    {
       title: "What is Data Science",
       detail: "Coursera",
       href: "https://www.coursera.org/account/accomplishments/verify/VNLOBRUBI70Z",
@@ -411,57 +443,26 @@ export const content = {
     },
   ],
   skills: [
+    { title: "Programming", items: ["Python", "R", "MATLAB"] },
     {
-      title: "AI & Machine Learning",
+      title: "Machine learning",
+      items: ["PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "OpenCV", "pandas"],
+    },
+    {
+      title: "Bioinformatics",
       items: [
-        "Machine Learning",
-        "Deep Learning",
-        "Computer Vision",
-        "Generative AI",
-        "Medical AI",
+        "Bioconductor (limma, ComBat)",
+        "STRING",
+        "Cytoscape",
+        "GO/KEGG enrichment",
       ],
     },
     {
-      title: "Biomedical Engineering",
-      items: [
-        "Biomedical Instrumentation",
-        "Medical Devices & Equipment",
-        "Signal Processing",
-        "Patient Monitoring",
-      ],
-    },
-    {
-      title: "Research & Technical",
-      items: [
-        "Python (NumPy, SciPy, scikit-learn, PyTorch, XGBoost)",
-        "MATLAB",
-        "Data Analysis & Visualization",
-        "R / Bioinformatics (STRING, Cytoscape)",
-      ],
-    },
-    {
-      title: "Research Interests",
-      items: [
-        "Curiosity-Driven AI",
-        "Adaptive / Dual Control",
-        "Neurorehabilitation",
-        "Spinal Cord Injury Research",
-      ],
+      title: "Hardware & design",
+      items: ["Arduino", "Proteus", "Fusion 360 (3D modelling)"],
     },
   ],
   teaching: [
-    {
-      title: "Section Leader, Code in Place",
-      organization: "Stanford University",
-      dates: "2025",
-      bullets: [
-        "Selected from nearly 2,000 applicants worldwide, joining a teaching team spanning 87 countries for a class of roughly 16,000 students.",
-        "Mentored international students across Sri Lanka, India, Pakistan, Ghana, Argentina, Egypt, and Serbia.",
-        "Guided students through introductory programming concepts and facilitated discussions and feedback on exercises.",
-      ],
-      href: "https://drive.google.com/file/d/1y1r0qEUWAquqOUJXz8niTMh7VaOQcXn7/view?usp=sharing",
-      linkLabel: "Watch demo",
-    },
     {
       title: "Volunteer Mentor, Online",
       organization: "Online",
@@ -472,25 +473,26 @@ export const content = {
       ],
       href: "https://drive.google.com/drive/folders/1gCSzPZn9MuY-Cs_HWJgcuTI4r0qmVdLi?usp=sharing",
       linkLabel: "View certificates",
+      verifyHref: null as string | null,
     },
   ],
-  closing: "Let’s build something that makes a difference.",
+  closing: "Contact",
   closingDetail:
     "Open to conversations about healthcare AI, research opportunities, and meaningful collaborations.",
   labels: {
-    projects: "Featured projects",
-    research: "Exploring how intelligent systems learn.",
+    projects: "Projects",
+    publications: "Publications",
+    research: "Research",
     about: "Engineering with purpose.",
-    experience: "Research meets practice.",
-    achievements: "Achievements & recognition",
+    experience: "Experience",
+    recognition: "Recognition",
     certificates: "Always learning.",
-    skills: "A multidisciplinary toolkit.",
+    skills: "Skills",
     teaching: "Knowledge grows when shared.",
   },
   ui: {
     heroEyebrow: "BIOMEDICAL ENGINEERING × ARTIFICIAL INTELLIGENCE",
     heroBuilt: ["Everything I’ve built is under", "Projects", "."],
-    heroWriting: ["I’ve also started writing about what I learn on", "Medium", "."],
     heroConnect: "Connect with me",
     viewProjects: "View Projects",
     getInTouch: "Get in Touch",
@@ -505,14 +507,17 @@ export const content = {
     projectsEyebrow: "Selected work",
     researchEyebrow: "Research",
     researchDescription:
-      "Research software, experiments, and a home for future publications.",
+      "",
     researchPlaceholder: "Placeholder",
     readPaper: "Read paper",
     researchCode: "Explore code",
     projectsDescription:
       "From biological signals to intelligent systems. A selection of things I’ve built.",
     experienceEyebrow: "Experience",
-    achievementsEyebrow: "Milestones",
+    recognitionEyebrow: "Recognition",
+    teachingHeading: "Teaching & mentorship",
+    certificatesHeading: "Certificates",
+    moreProjects: "More projects",
     certificatesEyebrow: "Certificates",
     skillsEyebrow: "Skills & expertise",
     teachingEyebrow: "Teaching & mentorship",
