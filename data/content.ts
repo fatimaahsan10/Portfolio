@@ -60,7 +60,7 @@ export const content = {
   heroTitle: "I’m Fatima. I build healthcare solutions using AI.",
   heroIntro: [
     "I’m a biomedical engineer and prospective MS/PhD student, working on the computational side of medicine. I graduated from UET Lahore in 2026.",
-    "Most recently, I was a Mitacs Globalink Research Intern at the University of New Brunswick, Canada.",
+    "I’m currently a remote Research Intern at the German Research Center for Artificial Intelligence (DFKI). Before that, I was a Mitacs Globalink Research Intern at the University of New Brunswick, Canada.",
   ],
   status:
     "Mitacs Globalink Research Internship · IBME, University of New Brunswick · Jun – Sep 2026",
@@ -139,7 +139,8 @@ export const content = {
         ],
         sources: ["README.md", "Major Depressive Disorder final.ipynb"],
       },
-      subtitle: "Final Year Project",
+      subtitle:
+        "Final Year Project · Team of 4 · led the machine learning pipeline",
       summary:
         "Finding blood-based markers of major depressive disorder from public gene expression data. Differential expression and network analysis narrowed the data to a 20-gene candidate panel; six classifiers were compared (best: Logistic Regression, 78.6% accuracy), and the pipeline was tested on biosensor data from 30 subjects under ethical approval.",
       result: "20-gene candidate panel",
@@ -150,6 +151,8 @@ export const content = {
     },
     {
       title: "Hemo Scan",
+      subtitle:
+        "Team lead · Team of 4 · pitched the idea and built the machine learning model",
       workflow: {
         image: {
           src: "/workflows/hemo-workflow.jpg",
@@ -178,6 +181,23 @@ export const content = {
       href: "https://github.com/fatimaahsan10/Hemo_Scan",
       featured: true,
       visual: "scan",
+    },
+    {
+      title: "AI Dental Copilot",
+      workflow: {
+        steps: [
+          { title: "Upload", detail: "Dental images and symptoms" },
+          { title: "Analyze", detail: "AI models and agents" },
+          { title: "Guide", detail: "Insights and next steps" },
+        ],
+        sources: ["README.md"],
+      },
+      summary:
+        "Oral health app where users upload dental images and symptoms to get AI-powered analysis, insights, and guidance. Built at the lablab.ai Internet of Agents Hackathon with Coral Protocol, OpenAI, LangChain, FastAPI, and React Native.",
+      result: "Team of 6 · data and model training",
+      tags: ["Healthcare AI", "Hackathon"],
+      href: "https://github.com/muhammadfarooq85/AI-Dental-Copilot",
+      visual: "audio",
     },
     {
       title: "ReadEase",
@@ -277,7 +297,7 @@ export const content = {
       summary:
         "A Python framework for adaptive dual control, where a controller acts while learning unknown system parameters. It combines iLQG-based dual control with online parameter estimation and model-predictive replanning, with a guided Streamlit interface for defining, validating and simulating models.",
       contribution:
-        "Converted the lab’s MATLAB dual-control and system-identification codebase to Python (60 files, with automated tests), packaged it as a modular plugin, and validated it on a two-link robotic arm example.",
+        "Converted the lab’s MATLAB dual-control and system-identification codebase to Python with automated tests, verified it against the original solver, and reproduced a PhD thesis result. Built a generic plug-in architecture for iLQR/iLQG optimal control, used by other researchers at the institute, and added state-dependent safety constraints validated on a pendulum and a two-link robotic arm.",
       tags: ["Dual Control", "Optimal Control", "Python", "Streamlit"],
       codeUrl: "https://github.com/fatimaahsan10/Dual_Control_Plugin",
       // OPTIONAL: add a related paper, authors, venue, and year when confirmed.
@@ -344,6 +364,23 @@ export const content = {
   ],
   experience: [
     {
+      title: "Research Intern (Remote)",
+      organization:
+        "German Research Center for Artificial Intelligence (DFKI), Smart Data & Knowledge Services, Germany",
+      dates: "Dec 2026 – Present",
+      logo: {
+        src: "/logos/dfki.png",
+        alt: "DFKI logo",
+        width: 619,
+        height: 517,
+        sourceUrl: "https://www.dfki.de/build/iconSprite.svg#logo-small",
+      },
+      bullets: [
+        "Research under Dr.-Ing. Muhammad Nabeel Asim.",
+        "Working on machine learning and AI methods for bioinformatics.",
+      ],
+    },
+    {
       title: "Mitacs Globalink Research Intern",
       organization:
         "Institute of Biomedical Engineering (IBME), University of New Brunswick, Canada",
@@ -356,11 +393,13 @@ export const content = {
         sourceUrl: "https://www.unb.ca/webcomps/_css/unb_logo.png",
       },
       bullets: [
-        "Selected through a competitive, merit-based national process. Mitacs selects top-ranked undergraduates from eligible institutions across 19+ countries each cycle.",
-        "Research under Dr. Jon Sensinger.",
-        "Worked on applying curiosity-driven AI to spinal cord injury research.",
+        "Research under Dr. Jon Sensinger on applying curiosity-driven AI to spinal cord injury rehabilitation planning.",
+        "Converted the lab’s dual-control and system-identification codebase from MATLAB to Python with automated tests, and reproduced a PhD thesis result.",
+        "Built a generic plug-in architecture for iLQR/iLQG optimal control with a no-code Streamlit interface, used by other researchers at the institute.",
       ],
       href: "https://drive.google.com/file/d/15u8I49g3ngUvGcT8CfDABCoM8lTP2LKx/view?usp=sharing",
+      verifyHref:
+        "https://drive.google.com/file/d/1We56QGDMRJnpkh2PY364zAtS-ZRiHi4o/view?usp=sharing",
     },
     {
       title: "Section Leader, Code in Place",
@@ -397,9 +436,8 @@ export const content = {
           "https://berc.pshealthpunjab.gov.pk/FrontAssets/images/logo.png",
       },
       bullets: [
-        "Learned the workflow of public hospitals across South, North, and Central regions.",
-        "Collaborated with Complaint Management Engineers on biomedical equipment issues.",
-        "Used Excel for data logging, report generation, and complaint tracking.",
+        "Supported Complaint Management Engineers in resolving about 50 biomedical equipment complaints across public hospitals in South, North, and Central regions.",
+        "Logged complaint and maintenance data in Excel for tracking and reporting.",
       ],
     },
     {
@@ -445,6 +483,11 @@ export const content = {
   ] satisfies Recognition[],
   certificates: [
     {
+      title: "Mitacs Globalink Research Internship",
+      detail: "Certificate of Program Completion · Mitacs · Sep 2026",
+      href: "https://drive.google.com/file/d/1We56QGDMRJnpkh2PY364zAtS-ZRiHi4o/view?usp=sharing",
+    },
+    {
       title: "Generative AI Application Developer",
       detail:
         "Top Performer · PakAngels x iCode Guru x Aspire Pakistan · Aug 2025",
@@ -457,18 +500,13 @@ export const content = {
       href: "https://quiz.ideagist.com/ideagist-certificate?cert_hash=f0298f6593aab358",
     },
     {
-      title: "What is Data Science",
-      detail: "Coursera",
-      href: "https://www.coursera.org/account/accomplishments/verify/VNLOBRUBI70Z",
-    },
-    {
       title: "CS50x Puzzle Day 2026",
       detail: "Harvard University · solved 10/10 puzzles",
       href: "https://cs50.harvard.edu/certificates/518407ec-c10c-42fa-b346-d0da638828c1",
     },
   ],
   skills: [
-    { title: "Programming", items: ["Python", "R", "MATLAB"] },
+    { title: "Programming", items: ["Python", "R", "MATLAB", "LaTeX"] },
     {
       title: "Machine learning",
       items: [
@@ -478,6 +516,7 @@ export const content = {
         "XGBoost",
         "OpenCV",
         "pandas",
+        "Matplotlib",
       ],
     },
     {
