@@ -140,7 +140,7 @@ export function Experience() {
 }
 export function Recognition() {
   return (
-    <section id="recognition" className="section">
+    <section id="achievements" className="section">
       <SectionHeading title={c.labels.recognition} />
       <div className="recognition-grid">
         {c.achievements.map((a, i) => (
@@ -160,52 +160,27 @@ export function Recognition() {
           </Card>
         ))}
       </div>
-      <div className="recognition-columns">
-        <div>
-          <h3 className="recognition-subheading">{c.ui.teachingHeading}</h3>
-          <div className="teaching-list">
-            {c.teaching.map((t) => (
-              <article className="teaching-item" key={t.title}>
-                <p className="eyebrow">
-                  {t.organization} <span>{t.dates}</span>
-                </p>
-                <h4>{t.title}</h4>
-                <ul>
-                  {t.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-                <div className="teaching-links">
-                  <ExternalLink href={t.href}>{t.linkLabel}</ExternalLink>
-                  {t.verifyHref && (
-                    <ExternalLink href={t.verifyHref}>
-                      {c.ui.verify}
-                      <span className="sr-only"> {t.title}</span>
-                    </ExternalLink>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h3 className="recognition-subheading">{c.ui.certificatesHeading}</h3>
-          <div className="certificate-list">
-            {c.certificates.map((a) => (
-              <article className="certificate" key={a.title}>
-                <BookOpen size={19} strokeWidth={1.4} />
-                <div>
-                  <h4>{a.title}</h4>
-                  <p>{a.detail}</p>
-                </div>
-                <ExternalLink href={a.href}>
-                  {c.ui.verify}
-                  <span className="sr-only"> {a.title}</span>
-                </ExternalLink>
-              </article>
-            ))}
-          </div>
-        </div>
+    </section>
+  );
+}
+export function Certifications() {
+  return (
+    <section id="certifications" className="section">
+      <SectionHeading title={c.labels.certifications} />
+      <div className="certificate-list certifications">
+        {c.certificates.map((a) => (
+          <article className="certificate" key={a.title}>
+            <BookOpen size={21} strokeWidth={1.4} />
+            <div>
+              <h3>{a.title}</h3>
+              <p>{a.detail}</p>
+            </div>
+            <ExternalLink href={a.href}>
+              {c.ui.verify}
+              <span className="sr-only"> {a.title}</span>
+            </ExternalLink>
+          </article>
+        ))}
       </div>
     </section>
   );

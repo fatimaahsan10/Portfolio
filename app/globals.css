@@ -2047,3 +2047,33 @@ h3 {
   gap: 18px;
   flex-wrap: wrap;
 }
+.research-contribution {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.research-contribution strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.certificate-list.certifications {
+  max-width: 960px;
+}
+/* Eight menu items: tighten the header on narrower laptop screens. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav {
+    gap: 14px !important;
+  }
+  .nav a {
+    font-size: 14px;
+  }
+  .header-cv {
+    padding: 6px 10px;
+    font-size: 13px;
+    margin-right: 6px;
+  }
+  .nav-actions {
+    padding-left: 10px;
+  }
+}

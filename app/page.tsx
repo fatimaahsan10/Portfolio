@@ -4,6 +4,7 @@ import {
   Projects,
   Experience,
   Recognition,
+  Certifications,
   Skills,
   Contact,
 } from "@/components/sections/portfolio";
@@ -22,6 +23,7 @@ export default function Home() {
         <Publications />
         <Experience />
         <Recognition />
+        <Certifications />
         <Skills />
       </main>
       <Contact />

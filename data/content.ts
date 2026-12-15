@@ -17,6 +17,7 @@ export type Project = {
 };
 export type ResearchItem = {
   title: string;
+  contribution?: string;
   kind: "Research project" | "Research paper";
   summary: string;
   tags: string[];
@@ -58,13 +59,13 @@ export const content = {
   // First screen: one plain line, then two short sentences.
   heroTitle: "I’m Fatima. I build healthcare solutions using AI.",
   heroIntro: [
-    "I’m a biomedical engineer from UET Lahore, working on the computational side of medicine.",
+    "I’m a biomedical engineer and prospective MS/PhD student, working on the computational side of medicine. I graduated from UET Lahore in 2026.",
     "Most recently, I was a Mitacs Globalink Research Intern at the University of New Brunswick, Canada.",
   ],
   status:
     "Mitacs Globalink Research Internship · IBME, University of New Brunswick · Jun – Sep 2026",
   contact: {
-    email: "fatimaahsan1210@gmail.com",
+    email: "fatimaahsan1002@gmail.com",
     // Kept off the website for privacy (it is still in the CV PDF).
     phone: null as string | null,
     // Add your Medium profile link here, e.g. "https://medium.com/@yourname".
@@ -77,8 +78,7 @@ export const content = {
   headshotAlt: "Fatima Ahsan",
   cvUrl: "/Fatima_Ahsan_CV.pdf" as string | null,
   siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://fatimaahsan.vercel.app",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://fatima-ahsan.vercel.app",
   seo: {
     title: "Fatima Ahsan | Biomedical Engineer & Healthcare AI",
     description:
@@ -89,14 +89,14 @@ export const content = {
     { id: "projects", label: "Projects" },
     { id: "publications", label: "Publications" },
     { id: "experience", label: "Experience" },
-    { id: "recognition", label: "Recognition" },
+    { id: "achievements", label: "Achievements" },
+    { id: "certifications", label: "Certifications" },
     { id: "skills", label: "Skills" },
     { id: "contact", label: "Contact" },
   ],
   about: [
-      "I graduated in Biomedical Engineering from UET Lahore in 2026. I work on machine learning and AI for healthcare, mostly on the computational side. For my final year project, I predicted markers of major depressive disorder from gene expression data, which got me interested in genomics.",
-      "From June to September 2026, I was a Mitacs Globalink Research Intern at the Institute of Biomedical Engineering, University of New Brunswick, Canada, working on curiosity-driven AI for spinal cord injury rehabilitation. I want to keep building AI tools that help patients and doctors.",
-
+    "I graduated in Biomedical Engineering from UET Lahore in 2026. I work on machine learning and AI for healthcare, mostly on the computational side. For my final year project, I predicted markers of major depressive disorder from gene expression data, which got me interested in genomics.",
+    "From June to September 2026, I was a Mitacs Globalink Research Intern at the Institute of Biomedical Engineering, University of New Brunswick, Canada, working on curiosity-driven AI for spinal cord injury rehabilitation. I want to keep building AI tools that help patients and doctors.",
   ],
   focus: [
     "Biomedical Instrumentation",
@@ -110,7 +110,6 @@ export const content = {
     institution: "University of Engineering & Technology, Lahore",
     dates: "Dec 2022 – May 2026",
     grade: "3.446/4.0",
-  
   },
   projects: [
     {
@@ -141,7 +140,7 @@ export const content = {
       },
       subtitle: "Final Year Project",
       summary:
-        "Finding blood-based markers of major depressive disorder from public gene expression data. Differential expression and network analysis narrowed the data to a 20-gene candidate panel; six classifiers were compared (best: Logistic Regression, 78.6% accuracy), and the pipeline was tested on biosensor data from 30 subjects.",
+        "Finding blood-based markers of major depressive disorder from public gene expression data. Differential expression and network analysis narrowed the data to a 20-gene candidate panel; six classifiers were compared (best: Logistic Regression, 78.6% accuracy), and the pipeline was tested on biosensor data from 30 subjects under ethical approval.",
       result: "20-gene candidate panel",
       tags: ["ML", "Bioinformatics", "Diagnostics"],
       href: "https://github.com/fatimaahsan10/Major-Depressive-Disorder-Marker-Prediction-",
@@ -247,30 +246,6 @@ export const content = {
       href: "https://github.com/fatimaahsan10/Color-Blind-Friendly-Image-Converter",
       visual: "color",
     },
-    {
-      title: "Brain Tumor Detection",
-      workflow: {
-        image: {
-          src: "/workflows/brain-workflow.jpg",
-          originalSrc: "/workflows/brain-workflow.png",
-          width: 1942,
-          height: 809,
-        },
-        steps: [
-          { title: "MRI image", detail: "Upload a brain scan" },
-          { title: "Prepare image", detail: "Resize to 150 × 150 · normalize" },
-          { title: "CNN inference", detail: "Tumor / no-tumor prediction" },
-          { title: "Share results", detail: "Confidence · PDF report · audio" },
-        ],
-        sources: ["app.py"],
-      },
-      summary:
-        "Custom CNN classifier (10.6M parameters) trained on 3,000 MRI brain scans, balanced across tumor and no-tumor classes. 98.2% validation accuracy after 5 epochs, built to support faster radiological triage.",
-      result: "98.2% validation accuracy",
-      tags: ["Deep Learning", "Medical Imaging"],
-      href: "https://github.com/fatimaahsan10/BTD",
-      visual: "brain",
-    },
   ] satisfies Project[],
   research: [
     {
@@ -299,13 +274,16 @@ export const content = {
       },
       kind: "Research project",
       summary:
-        "A modular Python framework for studying how a controller can act while learning unknown system parameters. It combines iLQG-based dual control with online parameter estimation and model-predictive replanning, alongside a deterministic iLQR solver. A guided Streamlit interface supports model definition, validation, and simulation, with examples including dynamic pricing and a two-link robotic arm.",
+        "A Python framework for adaptive dual control, where a controller acts while learning unknown system parameters. It combines iLQG-based dual control with online parameter estimation and model-predictive replanning, with a guided Streamlit interface for defining, validating and simulating models.",
+      contribution:
+        "Converted the lab’s MATLAB dual-control and system-identification codebase to Python (60 files, with automated tests), packaged it as a modular plugin, and validated it on a two-link robotic arm example.",
       tags: ["Dual Control", "Optimal Control", "Python", "Streamlit"],
       codeUrl: "https://github.com/fatimaahsan10/Dual_Control_Plugin",
       // OPTIONAL: add a related paper, authors, venue, and year when confirmed.
       paperUrl: null,
       authors: null,
-      venue: null,
+      venue:
+        "Mitacs Globalink Research Internship · IBME, University of New Brunswick, Canada",
       year: null,
     },
   ] as ResearchItem[],
@@ -314,7 +292,12 @@ export const content = {
     {
       title:
         "Bioinformatics Identification of Candidate Blood Biomarkers for Major Depressive Disorder",
-      authors: ["Hadia Sohail", "Fatima Ahsan", "Anisa Faheem", "Aiman Rasheed"],
+      authors: [
+        "Hadia Sohail",
+        "Fatima Ahsan",
+        "Anisa Faheem",
+        "Aiman Rasheed",
+      ],
       highlight: "Fatima Ahsan",
       year: "2027",
       status: "In review",
@@ -360,7 +343,8 @@ export const content = {
       ],
       href: "https://drive.google.com/file/d/1y1r0qEUWAquqOUJXz8niTMh7VaOQcXn7/view?usp=sharing",
       linkLabel: "Watch demo",
-      verifyHref: "https://digitalcredential.stanford.edu/check/3896840066A2E62B466B1EE4D0E4745694490A304B062572E2F50C6293A31001K0xDcGFjTkRYSFhNTDhFYWY0SXRJZUdPV29lYWxRdEY4cGF1S29YUTJaK3NwZGhw",
+      verifyHref:
+        "https://digitalcredential.stanford.edu/check/3896840066A2E62B466B1EE4D0E4745694490A304B062572E2F50C6293A31001K0xDcGFjTkRYSFhNTDhFYWY0SXRJZUdPV29lYWxRdEY4cGF1S29YUTJaK3NwZGhw",
     },
     {
       title: "Summer Intern",
@@ -410,7 +394,9 @@ export const content = {
       title: "2nd Position, Final Year Project",
       description:
         "MDD Biomarker Prediction, ranked among all Biomedical Engineering FYP groups, University of Engineering and Technology, Lahore.",
-      image: null as string | null,
+      image:
+        "https://github.com/fatimaahsan10/Major-Depressive-Disorder-Marker-Prediction-/blob/main/Second%20Position%20in%20FYP%20hackathon.jpeg" as
+          string | null,
     },
     {
       title: "Aspire Leaders Program Fellow",
@@ -428,7 +414,8 @@ export const content = {
     },
     {
       title: "Pak Angels Generative AI Training",
-      detail: "Mentors and Judges credential · HEC C2 cohort",
+      detail:
+        "Mentor and judge · evaluated and ranked student projects in the Generative AI hackathon · HEC C2 cohort",
       href: "https://quiz.ideagist.com/ideagist-certificate?cert_hash=f0298f6593aab358",
     },
     {
@@ -438,7 +425,7 @@ export const content = {
     },
     {
       title: "CS50x Puzzle Day 2026",
-      detail: "Harvard University",
+      detail: "Harvard University · solved 10/10 puzzles",
       href: "https://cs50.harvard.edu/certificates/518407ec-c10c-42fa-b346-d0da638828c1",
     },
   ],
@@ -446,7 +433,14 @@ export const content = {
     { title: "Programming", items: ["Python", "R", "MATLAB"] },
     {
       title: "Machine learning",
-      items: ["PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "OpenCV", "pandas"],
+      items: [
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "XGBoost",
+        "OpenCV",
+        "pandas",
+      ],
     },
     {
       title: "Bioinformatics",
@@ -485,7 +479,8 @@ export const content = {
     research: "Research",
     about: "Engineering with purpose.",
     experience: "Experience",
-    recognition: "Recognition",
+    recognition: "Achievements",
+    certifications: "Certifications",
     certificates: "Always learning.",
     skills: "Skills",
     teaching: "Knowledge grows when shared.",
@@ -507,8 +502,7 @@ export const content = {
     aboutEyebrow: "A little about me",
     projectsEyebrow: "Selected work",
     researchEyebrow: "Research",
-    researchDescription:
-      "",
+    researchDescription: "",
     researchPlaceholder: "Placeholder",
     readPaper: "Read paper",
     researchCode: "Explore code",

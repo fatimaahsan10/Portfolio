@@ -14,11 +14,6 @@ export function Research() {
     <section id="research" className="section">
       <SectionHeading title={content.labels.research} />
       <div className="research-grid">
-        {content.projects
-          .filter((p) => p.featured)
-          .map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} />
-          ))}
         {content.research
           .filter((item) => !item.isPlaceholder)
           .map((item) => (
@@ -51,6 +46,11 @@ export function Research() {
                 </p>
               )}
               <p className="research-summary">{item.summary}</p>
+              {item.contribution && (
+                <p className="research-contribution">
+                  <strong>My contribution:</strong> {item.contribution}
+                </p>
+              )}
               {item.tags.length > 0 && <Tags items={item.tags} />}
               {(item.paperUrl || item.codeUrl) && (
                 <div className="research-links">
@@ -67,6 +67,11 @@ export function Research() {
                 </div>
               )}
             </Card>
+          ))}
+        {content.projects
+          .filter((p) => p.featured)
+          .map((p, i) => (
+            <ProjectCard key={p.title} project={p} index={i} />
           ))}
       </div>
     </section>
