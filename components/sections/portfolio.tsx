@@ -72,7 +72,8 @@ export function Hero() {
           </p>
         ))}
         <p className="hero-intro">
-          {builtBefore} <a href="#projects">{builtLink}</a>
+          {builtBefore} <a href="#research">{builtLink}</a> and{" "}
+          <a href="#projects">{c.ui.heroBuiltSecond}</a>
           {builtAfter}
         </p>
       </div>
@@ -82,17 +83,7 @@ export function Hero() {
 export function Projects() {
   return (
     <section id="projects" className="section">
-      <SectionHeading
-        title={c.labels.projects}
-      />
-      <div className="project-grid">
-        {c.projects
-          .filter((p) => p.featured)
-          .map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} />
-          ))}
-      </div>
-      <h3 className="more-projects-heading">{c.ui.moreProjects}</h3>
+      <SectionHeading title={c.labels.projects} />
       <div className="compact-project-grid">
         {c.projects
           .filter((p) => !p.featured)
@@ -106,9 +97,7 @@ export function Projects() {
 export function Experience() {
   return (
     <section id="experience" className="section">
-      <SectionHeading
-        title={c.labels.experience}
-      />
+      <SectionHeading title={c.labels.experience} />
       <div className="timeline">
         {c.experience.map((e) => (
           <article className="timeline-item" key={e.title}>
@@ -152,9 +141,7 @@ export function Experience() {
 export function Recognition() {
   return (
     <section id="recognition" className="section">
-      <SectionHeading
-        title={c.labels.recognition}
-      />
+      <SectionHeading title={c.labels.recognition} />
       <div className="recognition-grid">
         {c.achievements.map((a, i) => (
           <Card key={a.title} className="recognition">
@@ -202,9 +189,7 @@ export function Recognition() {
           </div>
         </div>
         <div>
-          <h3 className="recognition-subheading">
-            {c.ui.certificatesHeading}
-          </h3>
+          <h3 className="recognition-subheading">{c.ui.certificatesHeading}</h3>
           <div className="certificate-list">
             {c.certificates.map((a) => (
               <article className="certificate" key={a.title}>
@@ -228,9 +213,7 @@ export function Recognition() {
 export function Skills() {
   return (
     <section id="skills" className="section">
-      <SectionHeading
-        title={c.labels.skills}
-      />
+      <SectionHeading title={c.labels.skills} />
       <dl className="skills-list">
         {c.skills.map((s) => (
           <div className="skills-row" key={s.title}>

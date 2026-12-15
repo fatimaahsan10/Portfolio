@@ -17,9 +17,9 @@ export default function Home() {
       <Navigation />
       <main id="main-content" className="container">
         <Hero />
+        <Research />
         <Projects />
         <Publications />
-        <Research />
         <Experience />
         <Recognition />
         <Skills />

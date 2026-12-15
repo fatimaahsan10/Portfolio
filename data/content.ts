@@ -85,9 +85,9 @@ export const content = {
       "Biomedical Engineer working across machine learning, medical diagnostics, and adaptive neurorehabilitation. Explore Fatima Ahsan’s research, projects, and experience.",
   },
   nav: [
+    { id: "research", label: "Research" },
     { id: "projects", label: "Projects" },
     { id: "publications", label: "Publications" },
-    { id: "research", label: "Research" },
     { id: "experience", label: "Experience" },
     { id: "recognition", label: "Recognition" },
     { id: "skills", label: "Skills" },
@@ -342,24 +342,6 @@ export const content = {
       href: "https://drive.google.com/file/d/15u8I49g3ngUvGcT8CfDABCoM8lTP2LKx/view?usp=sharing",
     },
     {
-      title: "Summer Intern",
-      organization: "Biomedical Equipment Resource Centre (BERC)",
-      dates: "Jul 2025 – Aug 2025",
-      logo: {
-        src: "/logos/berc.png",
-        alt: "Biomedical Equipment Resource Centre (BERC) logo",
-        width: 144,
-        height: 44,
-        sourceUrl:
-          "https://berc.pshealthpunjab.gov.pk/FrontAssets/images/logo.png",
-      },
-      bullets: [
-        "Learned the workflow of public hospitals across South, North, and Central regions.",
-        "Collaborated with Complaint Management Engineers on biomedical equipment issues.",
-        "Used Excel for data logging, report generation, and complaint tracking.",
-      ],
-    },
-    {
       title: "Section Leader, Code in Place",
       organization: "Stanford University",
       dates: "2025",
@@ -379,6 +361,24 @@ export const content = {
       href: "https://drive.google.com/file/d/1y1r0qEUWAquqOUJXz8niTMh7VaOQcXn7/view?usp=sharing",
       linkLabel: "Watch demo",
       verifyHref: "https://digitalcredential.stanford.edu/check/3896840066A2E62B466B1EE4D0E4745694490A304B062572E2F50C6293A31001K0xDcGFjTkRYSFhNTDhFYWY0SXRJZUdPV29lYWxRdEY4cGF1S29YUTJaK3NwZGhw",
+    },
+    {
+      title: "Summer Intern",
+      organization: "Biomedical Equipment Resource Centre (BERC)",
+      dates: "Jul 2025 – Aug 2025",
+      logo: {
+        src: "/logos/berc.png",
+        alt: "Biomedical Equipment Resource Centre (BERC) logo",
+        width: 144,
+        height: 44,
+        sourceUrl:
+          "https://berc.pshealthpunjab.gov.pk/FrontAssets/images/logo.png",
+      },
+      bullets: [
+        "Learned the workflow of public hospitals across South, North, and Central regions.",
+        "Collaborated with Complaint Management Engineers on biomedical equipment issues.",
+        "Used Excel for data logging, report generation, and complaint tracking.",
+      ],
     },
     {
       title: "Biomedical Intern",
@@ -492,7 +492,8 @@ export const content = {
   },
   ui: {
     heroEyebrow: "BIOMEDICAL ENGINEERING × ARTIFICIAL INTELLIGENCE",
-    heroBuilt: ["Everything I’ve built is under", "Projects", "."],
+    heroBuilt: ["Everything I’ve built is under", "Research", "."],
+    heroBuiltSecond: "Projects",
     heroConnect: "Connect with me",
     viewProjects: "View Projects",
     getInTouch: "Get in Touch",
