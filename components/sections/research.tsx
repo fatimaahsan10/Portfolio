@@ -111,3 +111,39 @@ export function Publications() {
     </section>
   );
 }
+
+export function Writing() {
+  const posts = content.writing.slice(0, 3);
+  if (posts.length === 0) return null;
+  return (
+    <section id="writing" className="section">
+      <div className="writing-heading">
+        <SectionHeading title={content.labels.writing} />
+        {content.contact.medium && (
+          <ExternalLink href={content.contact.medium}>
+            All articles on Medium
+          </ExternalLink>
+        )}
+      </div>
+      <ol className="publication-list">
+        {posts.map((w) => (
+          <li className="publication" key={w.href}>
+            <div className="publication-meta">
+              <span>{w.date}</span>
+              <span className="publication-status">{w.readingTime}</span>
+            </div>
+            <div className="publication-body">
+              <h3>
+                <a href={w.href} target="_blank" rel="noopener noreferrer">
+                  {w.title}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </h3>
+              <p className="publication-authors">{w.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

@@ -9,7 +9,11 @@ import {
   Contact,
 } from "@/components/sections/portfolio";
 import { personSchema } from "@/lib/seo";
-import { Publications, Research } from "@/components/sections/research";
+import {
+  Publications,
+  Research,
+  Writing,
+} from "@/components/sections/research";
 import { MotionEnhancements } from "@/components/motion-enhancements";
 export default function Home() {
   return (
@@ -21,6 +25,7 @@ export default function Home() {
         <Research />
         <Projects />
         <Publications />
+        <Writing />
         <Experience />
         <Recognition />
         <Certifications />

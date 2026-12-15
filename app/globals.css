@@ -2077,3 +2077,28 @@ h3 {
     padding-left: 10px;
   }
 }
+
+/* ---- Writing ---- */
+.writing-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.writing-heading > .external {
+  color: var(--accent);
+  font-size: 15px;
+}
+.publication-body h3 a:hover {
+  color: var(--accent);
+}
+/* Nine menu items: tighten further on mid-size laptops. */
+@media (min-width: 901px) and (max-width: 1320px) {
+  .nav {
+    gap: 13px !important;
+  }
+  .nav a {
+    font-size: 14px;
+  }
+}

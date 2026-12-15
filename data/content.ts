@@ -69,7 +69,7 @@ export const content = {
     // Kept off the website for privacy (it is still in the CV PDF).
     phone: null as string | null,
     // Add your Medium profile link here, e.g. "https://medium.com/@yourname".
-    medium: null as string | null,
+    medium: "https://medium.com/@fatimaahsan1002" as string | null,
     linkedin: "https://linkedin.com/in/fatima-ahsan10",
     github: "https://github.com/fatimaahsan10",
   },
@@ -88,6 +88,7 @@ export const content = {
     { id: "research", label: "Research" },
     { id: "projects", label: "Projects" },
     { id: "publications", label: "Publications" },
+    { id: "writing", label: "Writing" },
     { id: "experience", label: "Experience" },
     { id: "achievements", label: "Achievements" },
     { id: "certifications", label: "Certifications" },
@@ -304,6 +305,17 @@ export const content = {
       paperUrl: "/papers/ICIT2027_MDD_Blood_Biomarkers.pdf",
     },
   ],
+  // Writing: newest first; show up to 3.
+  writing: [
+    {
+      title: "Knowledge Graphs",
+      date: "Dec 15, 2026",
+      summary:
+        "What knowledge graphs are, and how embedding models like DistMult and ComplEx learn from them.",
+      readingTime: "4 min read",
+      href: "https://medium.com/@fatimaahsan1002/knowledge-graphs-4ad22970cad9",
+    },
+  ],
   experience: [
     {
       title: "Mitacs Globalink Research Intern",
@@ -476,6 +488,7 @@ export const content = {
   labels: {
     projects: "Projects",
     publications: "Publications",
+    writing: "Writing",
     research: "Research",
     about: "Engineering with purpose.",
     experience: "Experience",
