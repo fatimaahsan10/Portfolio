@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BookOpen, Network } from "lucide-react";
 import { content } from "@/data/content";
 import { ProjectWorkflow } from "@/components/ui/project-workflow";
@@ -144,6 +145,29 @@ export function Writing() {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+export function CanadaHighlight() {
+  const h = content.highlight;
+  return (
+    <section id="canada" className="section highlight">
+      <p className="highlight-eyebrow">{h.eyebrow}</p>
+      <SectionHeading title={h.title} />
+      <div className="highlight-text">
+        {h.text.map((t) => (
+          <p key={t}>{t}</p>
+        ))}
+      </div>
+      <div className="highlight-photos">
+        {h.photos.map((ph) => (
+          <figure key={ph.src}>
+            <Image src={ph.src} alt={ph.alt} width={1200} height={900} />
+            <figcaption>{ph.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   );
 }

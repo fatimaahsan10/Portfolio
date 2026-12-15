@@ -288,6 +288,32 @@ export const content = {
       year: null,
     },
   ] as ResearchItem[],
+  // Highlight shown right after the first screen.
+  highlight: {
+    eyebrow: "Mitacs Globalink · Summer 2026",
+    title: "Research internship in Canada",
+    text: [
+      "From June to September 2026, I worked at the Institute of Biomedical Engineering, University of New Brunswick, under Dr. Jon Sensinger, on curiosity-driven AI for spinal cord injury rehabilitation.",
+      "I converted the lab’s dual-control codebase from MATLAB to Python and built it into a tested plugin (see Research).",
+    ],
+    photos: [
+      {
+        src: "/highlights/ibme-office.jpg",
+        alt: "Fatima Ahsan with two people in an office at the Institute of Biomedical Engineering, UNB",
+        caption: "At the Institute of Biomedical Engineering, UNB",
+      },
+      {
+        src: "/highlights/lab-desk.jpg",
+        alt: "Fatima Ahsan working at a desk with a laptop and notes, equations on the whiteboard behind her",
+        caption: "Working in the lab at IBME, UNB",
+      },
+      {
+        src: "/highlights/interns.jpg",
+        alt: "Fatima Ahsan with a group of fellow interns",
+        caption: "With fellow interns",
+      },
+    ],
+  },
   // Publications: authors listed in the paper's order; "highlight" is shown in bold.
   publications: [
     {

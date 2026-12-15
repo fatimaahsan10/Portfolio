@@ -68,9 +68,10 @@ button:focus-visible {
   background: var(--accent);
   color: var(--bg);
 }
+/* Compact, readable column; header aligned with the content. */
 .container,
 .nav-wrap {
-  width: min(1100px, calc(100% - 80px));
+  width: min(980px, calc(100% - 80px));
   margin-inline: auto;
 }
 .header {
@@ -2093,12 +2094,62 @@ h3 {
 .publication-body h3 a:hover {
   color: var(--accent);
 }
-/* Nine menu items: tighten further on mid-size laptops. */
-@media (min-width: 901px) and (max-width: 1320px) {
+/* Nine menu items in a 980px header: compact menu on all desktop widths. */
+@media (min-width: 901px) {
   .nav {
     gap: 13px !important;
   }
   .nav a {
     font-size: 14px;
+  }
+}
+
+/* ---- Canada highlight (right after the first screen) ---- */
+.highlight-eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.highlight-text {
+  max-width: 760px;
+  margin-bottom: 32px;
+}
+.highlight-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.highlight-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.highlight-photos figure {
+  margin: 0;
+}
+.highlight-photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.highlight-photos figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .highlight-photos {
+    grid-template-columns: 1fr;
+  }
+  .highlight-text p {
+    font-size: 16px;
   }
 }

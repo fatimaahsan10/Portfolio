@@ -10,6 +10,7 @@ import {
 } from "@/components/sections/portfolio";
 import { personSchema } from "@/lib/seo";
 import {
+  CanadaHighlight,
   Publications,
   Research,
   Writing,
@@ -22,6 +23,7 @@ export default function Home() {
       <Navigation />
       <main id="main-content" className="container">
         <Hero />
+        <CanadaHighlight />
         <Research />
         <Projects />
         <Publications />
